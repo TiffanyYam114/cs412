@@ -1,0 +1,59 @@
+<!-- 
+    File: project/templates/project/show_friend_group.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/3/26
+    Description: Displays a FriendGroup.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main>
+    <header class="feed-header group-page-header">
+        <img class="group-img group-cover" src="{{ friend_group.group_image.url }}" alt="">
+        <h1>{{friend_group.name}}</h1>
+    </header>
+
+    {{friend_group.description|linebreaks}}
+
+    <p class="group-creator">
+        Created by:
+        <a href="{% url 'show_profile' friend_group.created_by.pk %}">
+            <img class="avatar" src="{{friend_group.created_by.profile_image.url}}" alt="">
+            {{friend_group.created_by.display_name}}
+        </a>
+    </p>
+    <p>Created: {{friend_group.creation_date}}</p>
+
+    <!-- If the current user is the group's creator, display invite code -->
+    {% if is_group_creator %}
+        <section class="group-management">
+            <h2 id="manage-group-heading">Invite friends</h2>
+            <p class="invite-code">Invite code: <code>{{friend_group.invite_code}}</code></p>
+        </section>
+    {% endif %}
+
+    <h2>Members ({{members|length}})</h2>
+    <ul class="member-list group-members">
+        {% for member in members %}
+            <li>
+                <a href="{% url 'show_profile' member.profile.pk %}">
+                    <img class="avatar" src="{{member.profile.profile_image.url}}" alt="">
+                    {{member.profile.display_name}}
+                </a>
+                {% if member.profile == friend_group.created_by %}
+                    <span class="badge">Creator</span>
+                {% elif is_group_creator %}
+                    <form class="member-kick-form" method="POST" action="{% url 'kick_group_member' friend_group.pk member.pk %}">
+                        {% csrf_token %}
+                        <button class="kick-button" type="submit">Kick</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>This group has no members yet.</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

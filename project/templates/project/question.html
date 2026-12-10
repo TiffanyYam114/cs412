@@ -1,0 +1,43 @@
+<!-- 
+    File: project/templates/project/question.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/8/26
+    Description: Displays a Question.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="question-page">
+    <h1>Day {{question.day_number}}</h1>
+    <p class="question-prompt">{{question.text}}</p>
+
+    <!-- Form to answer a question -->
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save answer</button>
+    </form>
+
+    <!-- Display all Answers for this Question -->
+    <h2>Answers</h2>
+    {% for answer in answers %}
+        <article class="answer-card">
+            <a class="answer-author" href="{% url 'show_profile' answer.friend_group_member.profile.pk %}">
+                <img class="avatar" src="{{answer.friend_group_member.profile.profile_image.url}}" alt="">
+                <strong>{{answer.friend_group_member.profile.display_name}}</strong>
+            </a>
+            <p>{{answer.text}}</p>
+
+            <!-- If the current user is this Answer's author, display edit and delete buttons -->
+            {% if answer.friend_group_member.profile == current_profile %}
+                <a href="{% url 'update_answer' answer.pk %}">Edit</a>
+                <a href="{% url 'delete_answer' answer.pk %}">Delete</a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>No answers yet.</p>
+    {% endfor %}
+</main>
+{% endblock %}

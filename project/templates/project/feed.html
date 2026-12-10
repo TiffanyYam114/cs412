@@ -1,0 +1,65 @@
+<!-- 
+    File: project/templates/project/feed.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/6/26
+    Description: Displays the feed for a FriendGroup.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main>
+    <header class="feed-header">
+        <img class="group-img" src="{{current_friend_group.group_image.url}}" alt="">
+        <div>
+            <h1>{{current_friend_group.name}}</h1>
+        </div>
+    </header>
+    
+    <h2>Daily questions</h2>
+
+    <!-- Show the previous 3 questions -->
+    {% if page_obj.has_next %}
+    <a class="pagination-link" href="?page={{ page_obj.next_page_number }}">
+        &larr; Previous
+    </a>
+    {% endif %}
+
+    <!-- Display three questions -->
+    {% for question in questions %}
+        <a class="question-card{% if question.day_number == current_day_number %} question-card-today{% endif %}" href="{% url 'question' current_friend_group.pk question.pk %}">
+            <div class="question-card-heading">
+                <h3>Day {{question.day_number}}</h3>
+
+                <!-- This question is the current day's question -->
+                {% if question.day_number == current_day_number %}
+                    <span class="day-status day-status-today">Today</span>
+                {% endif %}
+            </div>
+            <p>{{question.text}}</p>
+            <span class="card-action">View question <span>&rarr;</span></span>
+        </a>
+    {% empty %}
+        <p>No questions have been unlocked yet.</p>
+    {% endfor %}
+    
+    <!-- This question is tomorrow's question -->
+    {% if page_obj.number == 1 %}
+        <article class="question-card question-card-tomorrow">
+            <div class="question-card-heading">
+                <h3 id="tomorrow-title">Day {{tomorrow_day_number}}</h3>
+                <span class="day-status day-status-tomorrow">Tomorrow</span>
+            </div>
+            <p class="card-action">Question is available tomorrow.</p>
+        </article>
+    {% endif %}
+
+    <!-- Show the next 3 questions -->
+    {% if page_obj.has_previous %}
+        <a class="pagination-link" href="?page={{page_obj.previous_page_number}}">
+            Next &rarr;
+        </a>
+    {% endif %}
+</main>
+{% endblock %}

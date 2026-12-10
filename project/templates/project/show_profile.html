@@ -1,0 +1,41 @@
+<!-- 
+    File: project/templates/project/show_profile.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/3/26
+    Description: Displays a Profile.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="profile-page">
+    <h1>{{profile.display_name}}</h1>
+    <h2>@{{profile.username}}</h2>
+
+    <img class="avatar profile-avatar" src="{{ profile.profile_image.url }}" alt="" width="200">
+
+    {{profile.bio_text|linebreaks}}
+
+    <p>Joined: {{profile.join_date}}</p>
+
+    <!-- Show all common FriendGroups with the current logged in user. -->
+    {% if show_common_groups %}
+        <section class="common-groups">
+            <h2 id="common-groups-heading">Mutual Groups</h2>
+            <ul class="member-list group-members">
+                {% for friend_group in common_friend_groups %}
+                    <li>
+                        <a href="{% url 'feed' friend_group.pk %}">
+                            <img class="group-img" src="{{friend_group.group_image.url}}" alt="">
+                            {{friend_group.name}}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li>No mutual groups.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

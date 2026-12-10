@@ -1,0 +1,18 @@
+<!-- 
+    File: project/templates/project/home.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/3/26
+    Description: Displays the home page.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main>
+    <div>
+        <h1>Welcome, {{current_profile.display_name}}!</h1>
+        <p>Select a group to see what's new.</p>
+    </div>
+</main>
+{% endblock %}

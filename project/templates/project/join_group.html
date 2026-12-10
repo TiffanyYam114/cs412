@@ -1,0 +1,21 @@
+<!-- 
+    File: project/templates/project/join_group.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/10/26
+    Description: Displays a form to join a FriendGroup.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="join-group-page">
+    <h1>Join a group</h1>
+    <form method="POST" action="{% url 'join_group' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Join group</button>
+        <a href="{% url 'group_options' %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

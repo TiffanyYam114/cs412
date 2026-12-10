@@ -1,0 +1,16 @@
+<!-- 
+    File: project/templates/project/logged_out.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/10/26
+    Description: Displays the logged out page and a login button.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="auth-page">
+    <h1>You have been logged out.</h1>
+    <a class="button" href="{% url 'login' %}">Log in again</a>
+</main>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!-- 
+    File: project/templates/project/delete_answer.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/3/26
+    Description: Display a form to delete an answer. 
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="answer-form-page">
+<form method="POST">
+    {% csrf_token %}
+    <h3>Delete answer?</h3>
+    <p>{{answer.text}}</p>
+    <button type="submit">Delete answer</button>
+    <a href="{% url 'question' answer.friend_group_member.friend_group.pk answer.question.pk %}">Cancel</a>
+</form>
+</main>
+{% endblock %}

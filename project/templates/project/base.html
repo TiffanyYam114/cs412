@@ -1,0 +1,114 @@
+<!-- 
+    File: project/templates/project/base.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/3/26
+    Description: Base page for the project app. 
+-->
+
+<!-- Load the CSS stylesheet -->
+{% load static %}
+
+<html>
+    <head>
+        <title>Daily Question</title>
+        <link rel="stylesheet" href="{% static 'project_styles.css' %}">
+    </head>
+
+    <body class="container">
+
+        <div class="left">
+            <div class="left-up">
+                <nav class="groups">
+                    <ul class="group-list">
+                        <li class="home-item">
+                            <a class="home-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}" href="{% url 'home' %}" title="Home">
+                                <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>
+                                </svg>
+                            </a>
+                        </li>
+
+                        <!-- Display a list of FriendGroup the user is in. -->
+                        {% for membership in memberships %}
+                            <li class="group">
+                                <a class="group-link{% if current_friend_group.pk == membership.friend_group.pk %} is-active{% endif %}" href="{% url 'feed' membership.friend_group.pk %}">
+                                    <img class="group-img" src="{{membership.friend_group.group_image.url}}" alt="">
+                                </a>
+                                <p class="group-name">{{membership.friend_group.name}}</p>
+                            </li>
+                        {% empty %}
+                            <li class="rail-empty">No groups yet.</li>
+                        {% endfor %}
+                        {% if request.user.is_authenticated %}
+                            <li class="group join-group-item">
+                                <a class="group-link join-group-link{% if request.resolver_match.url_name == 'group_options' or request.resolver_match.url_name == 'create_friend_group' or request.resolver_match.url_name == 'join_group' %} is-active{% endif %}" href="{% url 'group_options' %}" title="Create or join a group">
+                                    <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                
+                <!-- Display info for the currently selected FriendGroup. -->
+                <div class="group-info">
+                    {% if current_friend_group %}
+                        <img class="group-img group-cover" src="{{current_friend_group.group_image.url}}" alt="">
+                        <h3>{{current_friend_group.name}}</h3>
+                        <a class="group-details-link" href="{% url 'show_friend_group' current_friend_group.pk %}">View Group</a>
+
+                        <h2>Members ({{members|length}})</h2>
+                        <ul class="member-list">
+                            {% for member in members %}
+                                <li>
+                                    <a href="{% url 'show_profile' member.profile.pk %}">
+                                        <img class="avatar" src="{{member.profile.profile_image.url}}" alt="">
+                                        {{member.profile.display_name}}
+                                    </a>
+                                    {% if member.profile == current_friend_group.created_by %}
+                                        <span class="badge">Creator</span>
+                                    {% endif %}
+                                </li>
+                            {% empty %}
+                                <li>This group has no members yet.</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Display the current logged in Profile and login/logout. -->
+            <footer>
+                {% if request.user.is_authenticated %}
+                    {% if current_profile %}
+                    <img class="avatar footer-img" src="{{current_profile.profile_image.url}}" alt="">
+                    <div class="footer-profile-details">
+                        <h4 title="{{current_profile.display_name}}">{{current_profile.display_name}}</h4>
+                        <h5 title="@{{current_profile.username}}">@{{current_profile.username}}</h5>
+                    </div>
+                    {% else %}
+                    <p class="muted">Not logged in.</p>
+                    {% endif %}
+                    <div class="footer-actions">
+                        {% if current_profile %}
+                            <a class="button footer-profile-button" href="{% url 'show_profile' current_profile.pk %}">View profile</a>
+                        {% endif %}
+                        <form class="footer-logout-form" action="{% url 'logout' %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit">Log out</button>
+                        </form>
+                    </div>
+                {% else %}
+                <a class="button" href="{% url 'login' %}">Log in</a>
+                {% endif %}
+            </footer>
+        </div>
+
+        <div class="right">
+            <!-- Page specific content goes here -->
+            {% block content %}
+            {% endblock %}
+        </div>
+        
+    </body>
+</html>

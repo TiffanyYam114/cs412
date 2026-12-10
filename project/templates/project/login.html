@@ -1,0 +1,27 @@
+<!--
+    File: project/templates/project/login.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/4/26
+    Description: Displays a login form.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="auth-page">
+    <h1>Log in to your account</h1>
+    <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Log in</button>
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{next}}">
+        {% else %}
+            <input type="hidden" name="next" value="{% url 'home' %}">
+        {% endif %}
+    </form>
+</main>
+
+{% endblock %}

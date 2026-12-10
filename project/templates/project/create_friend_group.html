@@ -1,0 +1,21 @@
+<!-- 
+    File: project/templates/project/create_friend_group.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/10/26
+    Description: Display a form to create a new FriendGroup. 
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="join-group-page">
+    <h1>Create a group</h1>
+    <form method="POST" action="{% url 'create_friend_group' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create group</button>
+        <a href="{% url 'group_options' %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

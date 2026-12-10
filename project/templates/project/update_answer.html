@@ -1,0 +1,22 @@
+<!-- 
+    File: project/templates/project/update_answer.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/10/26
+    Description: Displays a form to edit an Answer.
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="answer-form-page">
+    <form method="POST">
+        {% csrf_token %}
+        <h3>Edit answer</h3>
+        <p>{{answer.question.text}}</p>
+        {{form.as_p}}
+        <button type="submit">Save changes</button>
+        <a href="{% url 'question' answer.friend_group_member.friend_group.pk answer.question.pk %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

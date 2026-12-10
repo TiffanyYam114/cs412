@@ -1,0 +1,21 @@
+<!-- 
+    File: project/templates/project/group_options.html
+    Author: Tiffany Yam (tiffyam@bu.edu), 12/10/26
+    Description: Display a page to allow the user to create or join a FriendGroup. 
+-->
+
+<!-- Load the base template -->
+{% extends 'project/base.html' %}
+
+<!-- Custom content -->
+{% block content %}
+<main class="join-group-page">
+    <h1>Create or join a group</h1>
+    <a class="question-card" href="{% url 'create_friend_group' %}">
+        <h2>Create a group</h2>
+    </a>
+    <a class="question-card" href="{% url 'join_group' %}">
+        <h2>Join a group</h2>
+    </a>
+</main>
+{% endblock %}
